@@ -97,27 +97,74 @@ Ex:
 *.txt
 ```
 ## Phần 07 Reverting & Reset
+Hoàn tác commit (tạo commit mới đảo ngược thay đổi của commit trước)
+```
 git revert COMMIT_ID
-
-git reset --soft COMMIT_ID
-git reset --mixed COMMIT_ID
-git reset --hard COMMIT_ID
+```
+Reset về một commit (xóa commit sau đó, cẩn thận khi dùng)
+```
+git reset --soft COMMIT_ID   # Giữ nguyên thay đổi trong staging
+git reset --mixed COMMIT_ID  # Giữ thay đổi trong working directory
+git reset --hard COMMIT_ID   # Xóa toàn bộ thay đổi
+```
 
 ## Phần 08 Branch
+Tạo branch mới
+```
 git branch BRANCH_NAME
-git checkout BRANCH_NAME
-git checkout -b BRANCH_NAME
-git branch
-git branch -d BRANCH_NAME
+```
 
+Chuyển sang branch khác
+```
+git checkout BRANCH_NAME
+```
+
+Tạo và chuyển sang branch mới luôn
+```
+git checkout -b BRANCH_NAME
+```
+
+Liệt kê các branch
+```
+git branch
+```
+
+Xóa một branch
+```
+git branch -d BRANCH_NAME
+```
 ## Phần 09 Merging branch
+
+Merge branch vào nhánh hiện tại
+```
 git merge BRANCH_NAME
+```
+
+Nếu có conflict, sửa file rồi:
+```
 git add .
 git commit -m "resolve conflict"
+```
 
 ## Phần 10 Git rebase
+Rebase branch hiện tại lên branch khác
+```
 git rebase BRANCH_NAME
+```
+
+Ví dụ: bạn đang ở branch feature và muốn rebase nó lên master:
+```
 git checkout feature
 git rebase master
+```
+
+Nếu có conflict, sửa file rồi tiếp tục:
+```
 git add .
 git rebase --continue
+```
+
+Hủy bỏ rebase
+```
+git rebase --abort
+```
