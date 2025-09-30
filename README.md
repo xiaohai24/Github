@@ -97,6 +97,27 @@ Ex:
 *.txt
 ```
 ## Phần 07 Reverting & Reset
+git revert COMMIT_ID
+
+git reset --soft COMMIT_ID
+git reset --mixed COMMIT_ID
+git reset --hard COMMIT_ID
+
 ## Phần 08 Branch
+git branch BRANCH_NAME
+git checkout BRANCH_NAME
+git checkout -b BRANCH_NAME
+git branch
+git branch -d BRANCH_NAME
+
 ## Phần 09 Merging branch
+git merge BRANCH_NAME
+git add .
+git commit -m "resolve conflict"
+
 ## Phần 10 Git rebase
+git rebase BRANCH_NAME
+git checkout feature
+git rebase master
+git add .
+git rebase --continue
